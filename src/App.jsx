@@ -189,7 +189,11 @@ function App() {
             <div className="image-glow"></div>
 
             <div className="image-frame">
-              <img src="/profile.png" alt="Anshika Pandey" />
+<img
+  src={`${import.meta.env.BASE_URL}profile.png`}
+  alt="Anshika Pandey"
+  className="profile-image"
+/>
             </div>
 
             <div className="floating-card">
