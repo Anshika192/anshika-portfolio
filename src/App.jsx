@@ -26,7 +26,7 @@ const projects = [
     title: "ToolNest",
     category: "Full Stack Development",
     description:
-      "A full-stack productivity platform bringing useful tools together in one place with a focus on usability and functionality.",
+      "A full-stack productivity platform that brings useful tools together in one place, focusing on usability, functionality and a smooth user experience.",
     tech: ["React", "JavaScript", "Node.js", "Full Stack"],
     live: "https://my-applications-mocha.vercel.app/",
   },
@@ -35,7 +35,7 @@ const projects = [
     title: "AI Car Service Center",
     category: "Web Application",
     description:
-      "A car service center application designed to simplify vehicle servicing and improve customer interactions.",
+      "A car service center application designed to simplify vehicle servicing and provide a convenient digital experience for customers.",
     tech: ["Python", "AI", "Web Development"],
   },
   {
@@ -43,7 +43,7 @@ const projects = [
     title: "Chat Application",
     category: "Real-Time Application",
     description:
-      "A messaging application focused on real-time communication and an interactive user experience.",
+      "A real-time messaging application designed to support communication through an interactive web-based interface.",
     tech: ["JavaScript", "Node.js", "Socket.io"],
     github: "https://github.com/Anshika192/Chat_App",
   },
@@ -313,44 +313,58 @@ function App() {
           </div>
 
           <div className="projects-grid">
-            {projects.map((project) => (
-              <article className="project-card" key={project.number}>
-                <div className="project-top">
-                  <span className="project-number">{project.number}</span>
+  {projects.map((project) => (
+    <article className="project-card" key={project.number}>
+      <div className="project-top">
+        <span className="project-number">
+          {project.number}
+        </span>
 
-                  {(project.live || project.github) && (
-                    <a
-                      href={project.live || project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={
-                        project.live
-                          ? `Open live demo for ${project.title}`
-                          : `View GitHub repository for ${project.title}`
-                      }
-                      title={project.live ? "Live Demo" : "GitHub Repository"}
-                    >
-                      <ArrowUpRight size={21} />
-                    </a>
-                  )}
-                </div>
+        <span className="project-category">
+          {project.category}
+        </span>
+      </div>
 
-                <p className="project-category">{project.category}</p>
+      <h3>{project.title}</h3>
 
-                <h3>{project.title}</h3>
+      <p className="project-description">
+        {project.description}
+      </p>
 
-                <p className="project-description">
-                  {project.description}
-                </p>
+      <div className="project-tech">
+        {project.tech.map((tech) => (
+          <span key={tech}>{tech}</span>
+        ))}
+      </div>
 
-                <div className="project-tech">
-                  {project.tech.map((tech) => (
-                    <span key={tech}>{tech}</span>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+      {(project.live || project.github) && (
+        <div className="project-links">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link"
+            >
+              Live Demo <ArrowUpRight size={16} />
+            </a>
+          )}
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="project-link"
+            >
+              GitHub <Code2 size={16} />
+            </a>
+          )}
+        </div>
+      )}
+    </article>
+  ))}
+</div>
 
           <div className="all-projects">
             <a
