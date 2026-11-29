@@ -162,7 +162,7 @@ function App() {
 </a>
 
 <a
-  href="/Anshika_Pandey_Resume.pdf"
+  href={`${import.meta.env.BASE_URL}Anshika_Pandey_Resume.pdf`}
   download="Anshika_Pandey_Resume.pdf"
   className="btn btn-outline"
 >
